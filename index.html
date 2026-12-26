@@ -1,1 +1,296 @@
-SEMOGA BISA YA
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARKTRACE OSINT PRO</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #050908;
+  color: #00ff91;
+  font-family: Consolas, monospace;
+  min-height: 100vh;
+}
+
+header {
+  padding: 22px;
+  border-bottom: 1px solid #00ff9144;
+  background: #07110d;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  text-shadow: 0 0 12px #00ff91;
+}
+
+.status {
+  color: #00ff91;
+  font-size: 12px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 15px;
+}
+
+.panel {
+  background: #09130f;
+  border: 1px solid #00ff9144;
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 22px;
+  box-shadow: 0 0 20px #00ff9110;
+}
+
+h2 {
+  font-size: 17px;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  background: #020605;
+  color: #00ff91;
+  border: 1px solid #00ff9170;
+  outline: none;
+  border-radius: 5px;
+  margin: 12px 0;
+}
+
+button {
+  padding: 13px 20px;
+  background: #00ff91;
+  color: #00180c;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  box-shadow: 0 0 18px #00ff91;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 15px;
+}
+
+.stat {
+  background: #020806;
+  border: 1px solid #00ff9140;
+  padding: 18px;
+  border-radius: 7px;
+}
+
+.stat small {
+  color: #77b99a;
+}
+
+.stat h3 {
+  margin-top: 10px;
+}
+
+#terminal {
+  background: #020605;
+  min-height: 180px;
+  padding: 15px;
+  color: #00ff91;
+  font-size: 12px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  border-radius: 5px;
+}
+
+.result {
+  border-bottom: 1px solid #00ff9130;
+  padding: 14px 0;
+}
+
+.result a {
+  color: #00ff91;
+}
+
+footer {
+  text-align: center;
+  color: #527c66;
+  padding: 25px;
+  font-size: 11px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">◈ DARKTRACE OSINT PRO</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<div class="container">
+
+  <div class="panel">
+    <h2>◈ TARGET IDENTIFICATION</h2>
+    <p>Masukkan nama untuk mencari informasi yang tersedia secara publik.</p>
+
+    <input id="target"
+      type="text"
+      placeholder="Masukkan nama target...">
+
+    <button onclick="startScan()">
+      INITIATE PUBLIC SCAN
+    </button>
+  </div>
+
+  <div class="grid">
+    <div class="stat">
+      <small>SEARCH ENGINE</small>
+      <h3>ACTIVE</h3>
+    </div>
+
+    <div class="stat">
+      <small>PUBLIC DATA</small>
+      <h3>ENABLED</h3>
+    </div>
+
+    <div class="stat">
+      <small>PRIVATE ACCESS</small>
+      <h3>DISABLED</h3>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>◈ SYSTEM TERMINAL</h2>
+    <div id="terminal">
+      > DARKTRACE INITIALIZED<br>
+      > PUBLIC OSINT MODULE READY<br>
+      > WAITING FOR TARGET...
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>◈ PUBLIC SEARCH RESULTS</h2>
+    <div id="results">
+      <p>Belum ada pencarian.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  DARKTRACE OSINT PRO © 2026<br>
+  PUBLIC INFORMATION ONLY • PRIVACY PROTECTED
+</footer>
+
+<script>
+const terminal = document.getElementById("terminal");
+const results = document.getElementById("results");
+
+function log(message) {
+  terminal.innerHTML += "<br>> " + message;
+  terminal.scrollTop = terminal.scrollHeight;
+}
+
+function startScan() {
+  const name = document.getElementById("target").value.trim();
+
+  if (!name) {
+    alert("Masukkan nama terlebih dahulu!");
+    return;
+  }
+
+  terminal.innerHTML = "";
+  results.innerHTML = "";
+
+  log("INITIALIZING PUBLIC SEARCH...");
+  log("TARGET: " + escapeHTML(name));
+  log("CHECKING SEARCH SOURCES...");
+
+  setTimeout(() => {
+    log("GENERATING PUBLIC SEARCH LINKS...");
+    showResults(name);
+    log("SCAN COMPLETED.");
+    log("NO PRIVATE DATA ACCESSED.");
+  }, 1000);
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+
+function showResults(name) {
+  const query = encodeURIComponent('"' + name + '"');
+
+  const searches = [
+    {
+      title: "Google Public Search",
+      url: "https://www.google.com/search?q=" + query
+    },
+    {
+      title: "Facebook Public Search",
+      url: "https://www.facebook.com/search/top?q=" +
+        encodeURIComponent(name)
+    },
+    {
+      title: "Instagram Search",
+      url: "https://www.google.com/search?q=" +
+        encodeURIComponent('site:instagram.com "' + name + '"')
+    },
+    {
+      title: "LinkedIn Public Search",
+      url: "https://www.google.com/search?q=" +
+        encodeURIComponent('site:linkedin.com/in/ "' + name + '"')
+    }
+  ];
+
+  results.innerHTML = "";
+
+  searches.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "result";
+
+    const title = document.createElement("strong");
+    title.textContent = item.title;
+
+    const link = document.createElement("a");
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = " OPEN PUBLIC SEARCH ↗";
+
+    div.append(title, document.createElement("br"), link);
+    results.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
+
